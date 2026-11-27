@@ -26,7 +26,7 @@ const REASONS = [
   },
   {
     title: "Une équipe locale, disponible",
-    text: "Nos bénévoles et notre personnel sont présents toute la semaine pour répondre à vos questions.",
+    text: "Nous vous accueillons au refuge du mardi au samedi, de 10h à 18h, pour répondre à vos questions.",
   },
 ];
 
@@ -54,8 +54,27 @@ export default async function HomePage() {
               <Link href="/a-propos" className="btn-secondary">Comment ça marche</Link>
             </div>
           </div>
-          <div className="flex aspect-[4/3] items-center justify-center rounded-xl2 border border-black/5 bg-beige text-green-dark/40">
-            photo / vidéo du refuge
+          {/* Sophie envoie une dizaine de photos du refuge d'ici vendredi (retour 26/11) : ce
+              cadre reste un emplacement réservé jusqu'à leur réception, mais avec un traitement
+              visuel plus soigné qu'un simple encart de texte en attendant. */}
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl2 border border-black/5 bg-gradient-to-br from-beige via-ivory to-sage/30">
+            <div className="absolute inset-0 opacity-[0.07]" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+                <circle cx="30" cy="40" r="7" fill="#2E4238" />
+                <circle cx="18" cy="26" r="4" fill="#2E4238" />
+                <circle cx="30" cy="22" r="4" fill="#2E4238" />
+                <circle cx="42" cy="26" r="4" fill="#2E4238" />
+                <circle cx="150" cy="150" r="9" fill="#2E4238" />
+                <circle cx="134" cy="132" r="5" fill="#2E4238" />
+                <circle cx="150" cy="126" r="5" fill="#2E4238" />
+                <circle cx="166" cy="132" r="5" fill="#2E4238" />
+                <circle cx="170" cy="55" r="6" fill="#2E4238" />
+                <circle cx="158" cy="40" r="3.4" fill="#2E4238" />
+                <circle cx="170" cy="36" r="3.4" fill="#2E4238" />
+                <circle cx="182" cy="40" r="3.4" fill="#2E4238" />
+              </svg>
+            </div>
+            <p className="relative text-sm font-medium text-green-dark/50">photo / vidéo du refuge — à venir</p>
           </div>
         </section>
 
@@ -65,9 +84,14 @@ export default async function HomePage() {
           </p>
           <div className="grid gap-5 sm:grid-cols-3">
             {REASONS.map((r) => (
-              <div key={r.title} className="card p-5">
+              <div key={r.title} className="card p-5 transition hover:shadow-md">
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-sage/20 text-green-dark">
-                  ●
+                  <svg width="18" height="18" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="30" r="10" fill="currentColor" />
+                    <circle cx="10" cy="17" r="5.5" fill="currentColor" />
+                    <circle cx="23" cy="9" r="5.5" fill="currentColor" />
+                    <circle cx="36" cy="17" r="5.5" fill="currentColor" />
+                  </svg>
                 </div>
                 <p className="font-semibold text-green-dark">{r.title}</p>
                 <p className="mt-1.5 text-sm text-green-dark/70">{r.text}</p>

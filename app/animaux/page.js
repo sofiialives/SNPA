@@ -39,7 +39,11 @@ export default async function CataloguePage({ searchParams }) {
           <CatalogueFilters />
           <div>
             <p className="mb-4 text-sm text-green-dark/60">
-              {animals.length} animal{animals.length > 1 ? "aux" : ""} disponible{animals.length > 1 ? "s" : ""}
+              {/* Corrigé : "animalaux" était une faute (concaténation de "animal" + "aux") ; le
+                  pluriel correct est le mot entier "animaux". On ne dit plus "disponibles" car la
+                  liste inclut aussi les animaux "En soins" (retour Sophie), qui ne le sont pas
+                  encore tous. */}
+              {animals.length === 0 ? "Aucun animal" : animals.length === 1 ? "1 animal" : `${animals.length} animaux`} à vous présenter
             </p>
             {animals.length === 0 ? (
               <p className="card p-8 text-center text-green-dark/60">

@@ -9,8 +9,23 @@ export const metadata = {
 const STEPS = [
   { n: 1, title: "Parcourez nos animaux", text: "Consultez les fiches de nos pensionnaires et trouvez celui qui vous correspond." },
   { n: 2, title: "Déposez une demande", text: "Remplissez le formulaire en ligne : notre équipe l'examine sous quelques jours." },
-  { n: 3, title: "Rencontre au refuge", text: "Une rencontre est organisée le samedi, puis nous validons ensemble l'adoption." },
+  {
+    n: 3,
+    title: "Rencontre au refuge",
+    // Retour Sophie : préciser la durée, la plage horaire et le caractère sur rendez-vous des
+    // rencontres du samedi.
+    text:
+      "Une rencontre de 30 minutes est organisée le samedi, entre 10h et 17h30, sur rendez-vous " +
+      "uniquement. Nous validons ensuite ensemble l'adoption.",
+  },
 ];
+
+// Retour Sophie : un mot sur l'histoire du refuge.
+const HISTORY = {
+  since: 1998,
+  housed: "une quarantaine",
+  placedPerYear: "environ 150",
+};
 
 const TEAM = [
   { name: "Sophie Morin", role: "Responsable du refuge" },
@@ -32,9 +47,14 @@ export default function AboutPage() {
               animaux abandonnés ou recueillis. Toute notre équipe veille à ce que chaque animal reçoive
               les soins et l'attention dont il a besoin jusqu'à trouver une famille.
             </p>
+            <p className="mt-3 text-green-dark/80">
+              Le refuge existe depuis {HISTORY.since} et accueille {HISTORY.housed} animaux en permanence.
+              Chaque année, nous trouvons une famille à {HISTORY.placedPerYear} d'entre eux.
+            </p>
           </div>
-          <div className="flex aspect-[4/3] items-center justify-center rounded-xl2 border border-black/5 bg-beige text-green-dark/40">
-            photo du refuge
+          {/* Photos du refuge à venir (Sophie doit les envoyer séparément, avec celles de l'équipe) */}
+          <div className="flex aspect-[4/3] items-center justify-center rounded-xl2 border border-black/5 bg-gradient-to-br from-beige via-ivory to-sage/30 text-sm font-medium text-green-dark/50">
+            photo du refuge — à venir
           </div>
         </div>
 
@@ -58,7 +78,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
             {TEAM.map((m) => (
               <div key={m.name} className="text-center">
-                <div className="mx-auto mb-2 flex h-20 w-20 items-center justify-center rounded-full bg-beige text-xs text-green-dark/40">
+                <div className="mx-auto mb-2 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-beige to-sage/40 text-xs text-green-dark/40">
                   photo
                 </div>
                 <p className="font-medium text-green-dark">{m.name}</p>

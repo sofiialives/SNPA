@@ -47,10 +47,6 @@ export default function LoginPage() {
             {submitting ? "Connexion..." : "Se connecter"}
           </button>
         </form>
-        <p className="mt-6 text-center text-xs text-green-dark/40">
-          Comptes de démo : sophie@snpa-refuge.fr · ines@snpa-refuge.fr · karim@snpa-refuge.fr<br />
-          mot de passe : snpa2026
-        </p>
       </div>
     </div>
   );

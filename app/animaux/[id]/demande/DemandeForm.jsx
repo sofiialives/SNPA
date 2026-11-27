@@ -22,9 +22,33 @@ export default function DemandeForm({ animal }) {
   });
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  // Retour Sophie : une famille qui a déjà 2 demandes en cours doit le savoir *avant* de remplir
+  // tout le formulaire, pas seulement se voir refuser à l'envoi — on vérifie dès que l'email est
+  // renseigné (au blur du champ), avant les sections suivantes du formulaire.
+  const [duplicateWarning, setDuplicateWarning] = useState(null);
+  const [checkingEmail, setCheckingEmail] = useState(false);
 
   function set(field, value) {
     setForm((f) => ({ ...f, [field]: value }));
+  }
+
+  async function checkEmail() {
+    const email = form.email.trim();
+    if (!email || !email.includes("@")) {
+      setDuplicateWarning(null);
+      return;
+    }
+    setCheckingEmail(true);
+    try {
+      const data = await api.get(`/api/adoption-requests/check?email=${encodeURIComponent(email)}`);
+      setDuplicateWarning(data.blocked ? data : null);
+    } catch {
+      // vérification best-effort : en cas d'erreur, on laisse la famille continuer, la règle
+      // sera de toute façon réappliquée par le serveur à l'envoi.
+      setDuplicateWarning(null);
+    } finally {
+      setCheckingEmail(false);
+    }
   }
 
   async function onSubmit(e) {
@@ -57,13 +81,33 @@ export default function DemandeForm({ animal }) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label">Email *</label>
-            <input required type="email" className="input" value={form.email} onChange={(e) => set("email", e.target.value)} />
+            <input
+              required
+              type="email"
+              className="input"
+              value={form.email}
+              onChange={(e) => set("email", e.target.value)}
+              onBlur={checkEmail}
+            />
+            {checkingEmail && <p className="mt-1 text-xs text-green-dark/50">Vérification...</p>}
           </div>
           <div>
             <label className="label">Téléphone *</label>
             <input required className="input" value={form.phone} onChange={(e) => set("phone", e.target.value)} />
           </div>
         </div>
+
+        {duplicateWarning && (
+          <div className="rounded-lg border border-terracotta/30 bg-terracotta-light/20 px-4 py-3 text-sm text-terracotta">
+            <p className="font-semibold">Vous avez déjà {duplicateWarning.activeCount} demandes d'adoption en cours.</p>
+            <p className="mt-1">
+              Notre règlement limite à 2 demandes actives par famille à la fois. Vous pouvez tout de même
+              continuer à remplir ce formulaire, mais il ne pourra pas être envoyé tant que l'une de vos
+              demandes en cours n'aura pas été traitée.
+            </p>
+          </div>
+        )}
+
         <div>
           <label className="label">Adresse du domicile</label>
           <input className="input" value={form.address} onChange={(e) => set("address", e.target.value)} />

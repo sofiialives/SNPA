@@ -4,7 +4,7 @@ import SiteHeader from "../../../components/SiteHeader";
 import SiteFooter from "../../../components/SiteFooter";
 import AnimalCard from "../../../components/AnimalCard";
 import { API_URL } from "../../../lib/api";
-import { ANIMAL_STATUS_LABELS, ANIMAL_STATUS_COLORS, ANIMAL_TYPE_LABELS, SEX_LABELS, TRIBOOL_LABELS, ageLabel } from "../../../lib/labels";
+import { ANIMAL_STATUS_LABELS, ANIMAL_STATUS_COLORS, ANIMAL_TYPE_LABELS, SEX_LABELS, TRIBOOL_LABELS, ageLabel, adoptionFeeLabel } from "../../../lib/labels";
 
 async function getAnimal(id) {
   const res = await fetch(`${API_URL}/api/animals/${id}`, { cache: "no-store" });
@@ -55,17 +55,37 @@ export default async function AnimalPage({ params }) {
                 "photo principale"
               )}
             </div>
+            {animal.photos && animal.photos.length > 1 && (
+              <div className="mt-3 grid grid-cols-4 gap-2">
+                {animal.photos.filter((p) => p !== animal.mainPhotoUrl).map((p, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={i} src={p} alt={`${animal.name} — photo ${i + 2}`} className="aspect-square w-full rounded-lg border border-black/5 object-cover" />
+                ))}
+              </div>
+            )}
           </div>
 
           <div>
-            <span className={`badge ${ANIMAL_STATUS_COLORS[animal.status]}`}>{ANIMAL_STATUS_LABELS[animal.status]}</span>
+            <span className={`badge ${ANIMAL_STATUS_COLORS[animal.status]}`}>
+              {animal.status === "EN_SOINS" ? "En soins, bientôt à l'adoption" : ANIMAL_STATUS_LABELS[animal.status]}
+            </span>
             <h1 className="mt-3 text-3xl font-extrabold text-green-dark">{animal.name}</h1>
             <div className="mt-3 flex flex-wrap gap-2">
-              {[ANIMAL_TYPE_LABELS[animal.type], animal.breed, ageLabel(animal.ageYears, animal.ageMonths), SEX_LABELS[animal.sex]]
+              {[animal.breed || ANIMAL_TYPE_LABELS[animal.type], ageLabel(animal.ageYears, animal.ageMonths), SEX_LABELS[animal.sex]]
                 .filter(Boolean)
                 .map((t) => (
                   <span key={t} className="badge border border-green/20 bg-ivory text-green-dark">{t}</span>
                 ))}
+            </div>
+
+            {/* Retour Sophie : les frais d'adoption n'apparaissaient nulle part. */}
+            <div className="mt-4 rounded-lg bg-sage/15 px-4 py-3">
+              <p className="text-sm font-semibold text-green-dark">
+                Frais d'adoption : {adoptionFeeLabel(animal)}
+              </p>
+              <p className="mt-0.5 text-xs text-green-dark/60">
+                Vaccins, puce et stérilisation compris.
+              </p>
             </div>
 
             <h2 className="mt-6 text-sm font-semibold uppercase tracking-wide text-green-dark/50">Description</h2>
@@ -95,7 +115,7 @@ export default async function AnimalPage({ params }) {
                 </Link>
               ) : (
                 <span className="rounded-full bg-black/5 px-6 py-3 font-medium text-green-dark/60">
-                  {animal.status === "EN_SOINS" ? "Actuellement en soins" : "Déjà adopté"}
+                  {animal.status === "EN_SOINS" ? "En soins, bientôt à l'adoption" : "Déjà adopté"}
                 </span>
               )}
               <button className="btn-secondary">Partager</button>

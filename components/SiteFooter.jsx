@@ -22,12 +22,15 @@ export default function SiteFooter() {
           <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-green-dark/60">Contact</h3>
           <ul className="space-y-1.5 text-sm text-green-dark">
             <li><Link href="/contact" className="hover:text-terracotta">Nous écrire</Link></li>
+            <li>8 chemin des Coquelicots, 76230 Bois-Guillaume</li>
+            <li><a href="tel:+33235000000" className="hover:text-terracotta">02 35 00 00 00</a></li>
+            <li><a href="mailto:contact@snpa-refuge.fr" className="hover:text-terracotta">contact@snpa-refuge.fr</a></li>
             <li>Horaires : du mardi au samedi, 10h–18h</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-black/5 px-4 py-4 text-center text-xs text-green-dark/50">
-        © {new Date().getFullYear()} SNPA — Le refuge animalier
+        © {new Date().getFullYear()} SNPA — 8 chemin des Coquelicots, 76230 Bois-Guillaume
       </div>
     </footer>
   );
